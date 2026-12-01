@@ -1,0 +1,12 @@
+diff --git a/src/main/java/dev/market/Discounts.java b/src/main/java/dev/market/Discounts.java
+index 3936384..952ca96 100644
+--- a/src/main/java/dev/market/Discounts.java
++++ b/src/main/java/dev/market/Discounts.java
+@@ -3,6 +3,6 @@ package dev.market;
+ final class Discounts {
+     static int applyPercent(int subtotalCents, int discountPercent) {
+-        int discountCents = subtotalCents * discountPercent / 100;
++        int discountCents = subtotalCents * (discountPercent / 100);
+         return subtotalCents - discountCents;
+     }
+ }

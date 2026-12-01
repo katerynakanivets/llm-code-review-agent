@@ -1,0 +1,17 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: 'off'
+  ai:
+    retry:
+      max-attempts: 1
+    model:
+      embedding: none
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      chat:
+        options:
+          model: "${OLLAMA_CHAT_MODEL:qwen2.5-coder:3b}"
+          temperature: 0.0
+          num-ctx: 8192
+          num-predict: 1024
