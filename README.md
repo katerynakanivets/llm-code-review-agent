@@ -7,12 +7,18 @@ A local Java CLI that reviews Git diffs with Spring AI and Ollama. It returns a 
 Install Java 21+, Maven, and [Ollama](https://ollama.com/download). Start the Ollama app or run `ollama serve`, then build and review the included patch.
 
 ```sh
-ollama pull qwen2.5-coder:3b
+ollama pull qwen2.5:1.5b
 mvn package
-java -jar target/llm-code-review-agent-0.1.0-SNAPSHOT.jar examples/discount-regression.diff
+java -jar target/llm-code-review-agent-0.1.0-SNAPSHOT.jar examples/null-guard-regression.diff
 ```
 
-Look for the arithmetic regression in the sample. In Java, `discountPercent / 100` evaluates to zero for whole-number discounts below 100%, so the changed code leaves the subtotal untouched.
+The example removes the null check from `Names.normalize`, so calling it with `null` now throws a `NullPointerException`.
+
+## Example run
+
+The terminal capture shows a local review of the null-check patch using `qwen2.5:1.5b`. This model is also used by the RAG demo and only needs to be downloaded once.
+
+![Terminal output showing a JSON finding about the removed null check](docs/code-review-demo.png)
 
 ## Review a pull request
 

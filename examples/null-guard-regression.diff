@@ -1,0 +1,12 @@
+diff --git a/src/main/java/dev/market/Names.java b/src/main/java/dev/market/Names.java
+--- a/src/main/java/dev/market/Names.java
++++ b/src/main/java/dev/market/Names.java
+@@ -3,8 +3,5 @@ package dev.market;
+ final class Names {
+     static String normalize(String name) {
+-        if (name == null) {
+-            return "";
+-        }
+         return name.trim();
+     }
+ }
